@@ -1,0 +1,39 @@
+{
+    "configurations": [
+        {
+            "name": "STM32F407",
+            "includePath": [
+                "${workspaceFolder}/Integration",
+                "${workspaceFolder}/Target/STM32F407XXX/Registers",
+                "${workspaceFolder}/Target/STM32F407XXX/Registers/Core",
+                "${workspaceFolder}/Target/STM32F407XXX/Registers/Peripherals",
+                "${workspaceFolder}/Mcal/Mcu",
+                "${workspaceFolder}/Mcal/Port",
+                "${workspaceFolder}/Mcal/Dio",
+                "${workspaceFolder}/Mcal/Can",
+                "${workspaceFolder}/Bsw/Communication/Com_Stack",
+                "${workspaceFolder}/Target/STM32F407XXX/Utilities/SysTick"
+            ],
+            "defines": [
+                "STM32F407xx"
+            ],
+            "compilerPath": "C:/GCC_Toolchain/bin/arm-none-eabi-gcc.exe",
+            "cStandard": "gnu11",
+            "intelliSenseMode": "gcc-arm",
+            "browse": {
+                "path": [
+                    "${workspaceFolder}/Integration",
+                    "${workspaceFolder}/Target/STM32F407XXX/Registers",
+                    "${workspaceFolder}/Target/STM32F407XXX/Registers/Core",
+                    "${workspaceFolder}/Target/STM32F407XXX/Registers/Peripherals",
+                    "${workspaceFolder}/Mcal/Mcu",
+                    "${workspaceFolder}/Mcal/Port",
+                    "${workspaceFolder}/Mcal/Dio",
+                     "${workspaceFolder}/Bsw/Communication/Com_Stack",
+                    "${workspaceFolder}/Target/STM32F407XXX/Utilities/SysTick"
+                ]
+            }
+        }
+    ],
+    "version": 4
+}
