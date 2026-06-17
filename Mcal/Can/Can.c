@@ -343,6 +343,21 @@ Std_ReturnType Can_SetControllerMode(uint8 Controller, Can_ControllerStateType T
             break;
     }
 }
+/**
+ * @brief: Get controller's current status
+ * @param Controller Controller ID
+ * @param ControllerModePtr : pointer which saves returned state
+ */
+Std_ReturnType Can_GetControllerMode(uint8 Controller, Can_ControllerStateType* ControllerModePtr)
+{
+    if(ControllerModePtr == NULL_PTR || Controller >= CAN_MAX_CONTROLLERS || Can_DriverState == CAN_UNINIT)
+    {
+        return E_NOT_OK;
+    }
+
+    *ControllerModePtr = Can_ControllerState[Controller];
+    return E_OK;
+}
 
 /**
  * @brief: 
@@ -527,3 +542,19 @@ Std_ReturnType Can_Write(Can_HwHandleType Hth, const Can_PduType* PduInfo)
 
     return E_OK;
 }
+
+
+/**
+ * @brief Disables interrupts for a specific CAN controller.
+ * @param Controller The identifier of the CAN controller for which to disable interrupts.
+ */
+void Can_DisableControllerInterrupts(uint8 Controller)
+{
+    
+}
+
+/**
+ * @brief Enables interrupts for a specific CAN controller.
+ * @param Controller The identifier of the CAN controller for which to enable interrupts.
+ */
+void Can_EnableControllerInterrupts(uint8 Controller);

@@ -48,6 +48,11 @@ void Can_SetBaudrate(uint8 Controller, uint16 BaudRateConfigID);
 Std_ReturnType Can_SetControllerMode(uint8 Controller, Can_ControllerStateType Transition);
 
 /**
+ * 
+ */
+Std_ReturnType Can_GetControllerMode(uint8 Controller, Can_ControllerStateType* ControllerModePtr);
+
+/**
  * @brief Disables interrupts for a specific CAN controller.
  * @param Controller The identifier of the CAN controller for which to disable interrupts.
  */
