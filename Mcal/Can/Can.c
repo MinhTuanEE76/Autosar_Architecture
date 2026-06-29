@@ -544,17 +544,421 @@ Std_ReturnType Can_Write(Can_HwHandleType Hth, const Can_PduType* PduInfo)
 }
 
 
+static Can_InterruptMaskType Can_lBuildInterruptMask(uint8 Controller);
+static void Can_lEnableInterruptMask(uint8 Controller, Can_InterruptMaskType Mask);
+static void Can_lDisableInterruptMask(uint8 Controller, Can_InterruptMaskType Mask);
+/*===========================================ENABLE/DISABLE INTERRUPT=================================*/
 /**
  * @brief Disables interrupts for a specific CAN controller.
  * @param Controller The identifier of the CAN controller for which to disable interrupts.
  */
 void Can_DisableControllerInterrupts(uint8 Controller)
 {
-    
+    Can_InterruptMaskType Mask;
+
+    if((Controller >= CAN_MAX_CONTROLLERS) ||
+       (Can_DriverState == CAN_UNINIT))
+    {
+        return;
+    }
+
+    Mask = Can_lBuildInterruptMask(Controller);
+    Can_lDisableInterruptMask(Controller,Mask);
+
 }
 
 /**
  * @brief Enables interrupts for a specific CAN controller.
  * @param Controller The identifier of the CAN controller for which to enable interrupts.
  */
-void Can_EnableControllerInterrupts(uint8 Controller);
+void Can_EnableControllerInterrupts(uint8 Controller)
+{
+    Can_InterruptMaskType Mask;
+
+    Mask = Can_lBuildInterruptMask(Controller);
+
+    Can_lEnableInterruptMask( Controller,Mask);
+}
+
+/**
+ * 
+ */
+static Can_InterruptMaskType Can_lBuildInterruptMask(uint8 Controller)
+{
+    Can_InterruptMaskType Mask = CAN_INT_NONE;
+
+    const Can_ControllerConfigInterruptType* Config = &Can_ConfigureInterruptTable[Controller];
+
+    if(Config->TxProcessing == CAN_PROCESSING_INTERRUPT)
+    {
+        Mask |= CAN_INT_TX;
+    }
+
+    if(Config->Rx0Processing == CAN_PROCESSING_INTERRUPT)
+    {
+        Mask |= CAN_INT_RX0_PENDING;
+    }
+
+    if(Config->Rx1Processing == CAN_PROCESSING_INTERRUPT)
+    {
+        Mask |= CAN_INT_RX1_PENDING;
+    }
+
+    if(Config->StatusChangeErrorInterrupt == CAN_PROCESSING_INTERRUPT)
+    {
+        Mask |= CAN_INT_BUSOFF;
+        Mask |= CAN_INT_ERROR_WARNING;
+        Mask |= CAN_INT_ERROR_PASSIVE;
+        Mask |= CAN_INT_LAST_ERROR;
+        Mask |= CAN_INT_WAKEUP;
+        Mask |= CAN_INT_SLEEP;
+    }
+
+    return Mask;
+}
+
+/**
+ * 
+ */
+
+static void Can_lEnableInterruptMask(uint8 Controller, Can_InterruptMaskType Mask)
+{
+    CAN_Reg_TypeDef_t* Instance;
+
+    Instance = Can_ControllerInstance[Controller];
+
+    /*---------------- TX ----------------*/
+    if(Mask & CAN_INT_TX)
+    {
+        Instance->IER |= CAN_IER_TMEIE;
+    }
+
+    /*------------- RX FIFO0 ------------*/
+    if(Mask & CAN_INT_RX0_PENDING)
+    {
+        Instance->IER |= CAN_IER_FMPIE0;
+    }
+
+    if(Mask & CAN_INT_RX0_FULL)
+    {
+        Instance->IER |= CAN_IER_FFIE0;
+    }
+
+    if(Mask & CAN_INT_RX0_OVERRUN)
+    {
+        Instance->IER |= CAN_IER_FOVIE0;
+    }
+
+    /*------------- RX FIFO1 ------------*/
+    if(Mask & CAN_INT_RX1_PENDING)
+    {
+        Instance->IER |= CAN_IER_FMPIE1;
+    }
+
+    if(Mask & CAN_INT_RX1_FULL)
+    {
+        Instance->IER |= CAN_IER_FFIE1;
+    }
+
+    if(Mask & CAN_INT_RX1_OVERRUN)
+    {
+        Instance->IER |= CAN_IER_FOVIE1;
+    }
+    
+    /*--------------- ERROR -------------*/
+    if(Mask & CAN_INT_ERROR_WARNING)
+    {
+        Instance->IER |= CAN_IER_EWGIE;
+    }
+
+    if(Mask & CAN_INT_ERROR_PASSIVE)
+    {
+        Instance->IER |= CAN_IER_EPVIE;
+    }
+
+    if(Mask & CAN_INT_BUSOFF)
+    {
+        Instance->IER |= CAN_IER_BOFIE;
+    }
+
+    if(Mask & CAN_INT_LAST_ERROR)
+    {
+        Instance->IER |= CAN_IER_LECIE;
+    }
+
+    /*--------------- STATUS ------------*/
+    if(Mask & CAN_INT_WAKEUP)
+    {
+        Instance->IER |= CAN_IER_WKUIE;
+    }
+
+    if(Mask & CAN_INT_SLEEP)
+    {
+        Instance->IER |= CAN_IER_SLKIE;
+    }
+}
+
+/**
+ * 
+ */
+static void Can_lDisableInterruptMask(uint8 Controller, Can_InterruptMaskType Mask)
+{
+    CAN_Reg_TypeDef_t* Instance;
+
+    Instance = Can_ControllerInstance[Controller];
+
+    /*---------------- TX ----------------*/
+    if(Mask & CAN_INT_TX)
+    {
+        Instance->IER &= ~CAN_IER_TMEIE;
+    }
+
+    /*------------- RX FIFO0 ------------*/
+    if(Mask & CAN_INT_RX0_PENDING)
+    {
+        Instance->IER &= ~CAN_IER_FMPIE0;
+    }
+
+    if(Mask & CAN_INT_RX0_FULL)
+    {
+        Instance->IER &= ~CAN_IER_FFIE0;
+    }
+
+    if(Mask & CAN_INT_RX0_OVERRUN)
+    {
+        Instance->IER &= ~CAN_IER_FOVIE0;
+    }
+
+    /*------------- RX FIFO1 ------------*/
+    if(Mask & CAN_INT_RX1_PENDING)
+    {
+        Instance->IER &= ~CAN_IER_FMPIE1;
+    }
+
+    if(Mask & CAN_INT_RX1_FULL)
+    {
+        Instance->IER &= ~CAN_IER_FFIE1;
+    }
+
+    if(Mask & CAN_INT_RX1_OVERRUN)
+    {
+        Instance->IER &= ~CAN_IER_FOVIE1;
+    }
+
+    /*--------------- ERROR -------------*/
+    if(Mask & CAN_INT_ERROR_WARNING)
+    {
+        Instance->IER &= ~CAN_IER_EWGIE;
+    }
+
+    if(Mask & CAN_INT_ERROR_PASSIVE)
+    {
+        Instance->IER &= ~CAN_IER_EPVIE;
+    }
+
+    if(Mask & CAN_INT_BUSOFF)
+    {
+        Instance->IER &= ~CAN_IER_BOFIE;
+    }
+
+    if(Mask & CAN_INT_LAST_ERROR)
+    {
+        Instance->IER &= ~CAN_IER_LECIE;
+    }
+
+    /*--------------- STATUS ------------*/
+    if(Mask & CAN_INT_WAKEUP)
+    {
+        Instance->IER &= ~CAN_IER_WKUIE;
+    }
+
+    if(Mask & CAN_INT_SLEEP)
+    {
+        Instance->IER &= ~CAN_IER_SLKIE;
+    }
+}
+
+/*=====================================================================================
+ * TX INTERRUPT CONTROL
+ *====================================================================================*/
+
+/**
+ * @brief Enable TX mailbox empty interrupt.
+ *
+ * This interrupt is used when TxProcessing = INTERRUPT.
+ * Normally enabled when at least one frame is queued for transmission.
+ *
+ * @param Controller CAN controller ID
+ */
+static inline void Can_lEnableTxInterrupt(uint8 Controller)
+{
+    Can_ControllerInstance[Controller]->IER |= CAN_IER_TMEIE;
+}
+
+/**
+ * @brief Disable TX mailbox empty interrupt.
+ *
+ * This interrupt should be disabled when there is no pending
+ * software transmission request to avoid unnecessary ISR execution.
+ *
+ * @param Controller CAN controller ID
+ */
+static inline void Can_lDisableTxInterrupt(uint8 Controller)
+{
+    Can_ControllerInstance[Controller]->IER &= ~CAN_IER_TMEIE;
+}
+
+/*=====================================================================================
+ * RX FIFO0 INTERRUPT CONTROL
+ *====================================================================================*/
+
+/**
+ * @brief Enable RX FIFO0 message pending interrupt.
+ *
+ * Interrupt generated whenever a new frame arrives in FIFO0.
+ *
+ * @param Controller CAN controller ID
+ */
+static inline void Can_lEnableRx0Interrupt(uint8 Controller)
+{
+    Can_ControllerInstance[Controller]->IER |= CAN_IER_FMPIE0;
+}
+
+/**
+ * @brief Disable RX FIFO0 message pending interrupt.
+ *
+ * @param Controller CAN controller ID
+ */
+static inline void Can_lDisableRx0Interrupt(uint8 Controller)
+{
+    Can_ControllerInstance[Controller]->IER &= ~CAN_IER_FMPIE0;
+}
+
+/*=====================================================================================
+ * RX FIFO1 INTERRUPT CONTROL
+ *====================================================================================*/
+
+/**
+ * @brief Enable RX FIFO1 message pending interrupt.
+ *
+ * Interrupt generated whenever a new frame arrives in FIFO1.
+ *
+ * @param Controller CAN controller ID
+ */
+static inline void Can_lEnableRx1Interrupt(uint8 Controller)
+{
+    Can_ControllerInstance[Controller]->IER |= CAN_IER_FMPIE1;
+}
+
+/**
+ * @brief Disable RX FIFO1 message pending interrupt.
+ *
+ * @param Controller CAN controller ID
+ */
+static inline void Can_lDisableRx1Interrupt(uint8 Controller)
+{
+    Can_ControllerInstance[Controller]->IER &= ~CAN_IER_FMPIE1;
+}
+
+/*=====================================================================================
+ * BUSOFF INTERRUPT CONTROL
+ *====================================================================================*/
+
+/**
+ * @brief Enable BusOff interrupt.
+ *
+ * Interrupt generated when controller enters BusOff state.
+ *
+ * @param Controller CAN controller ID
+ */
+static inline void Can_lEnableBusOffInterrupt(uint8 Controller)
+{
+    Can_ControllerInstance[Controller]->IER |= CAN_IER_BOFIE;
+}
+
+/**
+ * @brief Disable BusOff interrupt.
+ *
+ * @param Controller CAN controller ID
+ */
+static inline void Can_lDisableBusOffInterrupt(uint8 Controller)
+{
+    Can_ControllerInstance[Controller]->IER &= ~CAN_IER_BOFIE;
+}
+
+/*=====================================================================================
+ * ERROR INTERRUPT CONTROL
+ *====================================================================================*/
+
+/**
+ * @brief Enable CAN error related interrupts.
+ *
+ * Includes:
+ *  - Error Warning
+ *  - Error Passive
+ *  - Last Error Code
+ *
+ * @param Controller CAN controller ID
+ */
+static inline void Can_lEnableErrorInterrupt(uint8 Controller)
+{
+    CAN_Reg_TypeDef_t* Instance;
+
+    Instance = Can_ControllerInstance[Controller];
+
+    Instance->IER |= CAN_IER_EWGIE;
+    Instance->IER |= CAN_IER_EPVIE;
+    Instance->IER |= CAN_IER_LECIE;
+}
+
+/**
+ * @brief Disable CAN error related interrupts.
+ *
+ * @param Controller CAN controller ID
+ */
+static inline void Can_lDisableErrorInterrupt(uint8 Controller)
+{
+    CAN_Reg_TypeDef_t* Instance;
+
+    Instance = Can_ControllerInstance[Controller];
+
+    Instance->IER &= ~CAN_IER_EWGIE;
+    Instance->IER &= ~CAN_IER_EPVIE;
+    Instance->IER &= ~CAN_IER_LECIE;
+}
+
+/*=====================================================================================
+ * WAKEUP / SLEEP INTERRUPT CONTROL
+ *====================================================================================*/
+
+/**
+ * @brief Enable wakeup and sleep acknowledge interrupts.
+ *
+ * @param Controller CAN controller ID
+ */
+static inline void Can_lEnableWakeupSleepInterrupt(uint8 Controller)
+{
+    CAN_Reg_TypeDef_t* Instance;
+
+    Instance = Can_ControllerInstance[Controller];
+
+    Instance->IER |= CAN_IER_WKUIE;
+    Instance->IER |= CAN_IER_SLKIE;
+}
+
+/**
+ * @brief Disable wakeup and sleep acknowledge interrupts.
+ *
+ * @param Controller CAN controller ID
+ */
+static inline void Can_lDisableWakeupSleepInterrupt(uint8 Controller)
+{
+    CAN_Reg_TypeDef_t* Instance;
+
+    Instance = Can_ControllerInstance[Controller];
+
+    Instance->IER &= ~CAN_IER_WKUIE;
+    Instance->IER &= ~CAN_IER_SLKIE;
+}
+
+/*===========================================ENABLE/DISABLE INTERRUPT=================================*/

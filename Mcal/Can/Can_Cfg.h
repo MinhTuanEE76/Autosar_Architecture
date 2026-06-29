@@ -1,7 +1,7 @@
 #ifndef CAN_CFG_H
 #define CAN_CFG_H
 
-#include "Can_Types.h"
+#include "Can_GeneralTypes.h"
 
 #define CAN_MAX_CONTROLLERS         0x02U
 #define CAN_MAX_HOHS                5U
@@ -37,6 +37,33 @@
 #define CAN_NUMBER_CONTROLLERS      2U
 #define CAN_NUMBER_TX_MAILBOXES     3U
 #define CAN_NUMBER_RX_FIFOS         2U
+
+typedef uint32 Can_InterruptMaskType;
+
+#define CAN_INT_NONE               ((Can_InterruptMaskType)0UL)
+
+/* TX */
+#define CAN_INT_TX                 ((Can_InterruptMaskType)(1UL << 0))
+
+/* RX FIFO0 */
+#define CAN_INT_RX0_PENDING        ((Can_InterruptMaskType)(1UL << 1))
+#define CAN_INT_RX0_FULL           ((Can_InterruptMaskType)(1UL << 2))
+#define CAN_INT_RX0_OVERRUN        ((Can_InterruptMaskType)(1UL << 3))
+
+/* RX FIFO1 */
+#define CAN_INT_RX1_PENDING        ((Can_InterruptMaskType)(1UL << 4))
+#define CAN_INT_RX1_FULL           ((Can_InterruptMaskType)(1UL << 5))
+#define CAN_INT_RX1_OVERRUN        ((Can_InterruptMaskType)(1UL << 6))
+
+/* Error */
+#define CAN_INT_ERROR_WARNING      ((Can_InterruptMaskType)(1UL << 7))
+#define CAN_INT_ERROR_PASSIVE      ((Can_InterruptMaskType)(1UL << 8))
+#define CAN_INT_BUSOFF             ((Can_InterruptMaskType)(1UL << 9))
+#define CAN_INT_LAST_ERROR         ((Can_InterruptMaskType)(1UL << 10))
+
+/* Status */
+#define CAN_INT_WAKEUP             ((Can_InterruptMaskType)(1UL << 11))
+#define CAN_INT_SLEEP              ((Can_InterruptMaskType)(1UL << 12))
 
 
 
@@ -170,6 +197,27 @@ typedef struct
     boolean Busy;
     PduIdType SwPduHandle;
 } Can_TxMailboxContextType;
+
+/**
+ * 
+ */
+typedef enum
+{
+    CAN_PROCESSING_POLLING,
+    CAN_PROCESSING_INTERRUPT
+} Can_ProcessingType;
+
+/**
+ * Event flags and interrupt generation
+ */
+typedef struct
+{
+    Can_ProcessingType Rx0Processing;
+    Can_ProcessingType Rx1Processing;
+    Can_ProcessingType TxProcessing;
+    Can_ProcessingType StatusChangeErrorInterrupt;
+} Can_ControllerConfigInterruptType;
+
 
 
 #endif

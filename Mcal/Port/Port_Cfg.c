@@ -14,6 +14,11 @@ static const Port_PinConfigsType Port_PinConfigs[] =
     },
     
     {
+        .PinId = PORT_PIN_A6, .PinMode = PORT_PIN_MODE_OUTPUT, .OutputSpeed = PORT_OSPEED_MEDIUM,
+        .OutputType = PORT_OUTPUT_PushPull, .PullUpPullDown = PORT_PULL_NONE, .InitialValue = STD_LOW
+    },
+
+    {
         .PinId = PORT_PIN_A11,
         .PinMode = PORT_PIN_MODE_AF,
         .OutputSpeed = PORT_OSPEED_VERY_HIGH,
@@ -36,6 +41,11 @@ static const Port_PinConfigsType Port_PinConfigs[] =
     /**
      * Configuration for PORTB
     */
+    {
+        .PinId = PORT_PIN_B8, .PinMode = PORT_PIN_MODE_OUTPUT, .OutputSpeed = PORT_OSPEED_MEDIUM,
+        .OutputType = PORT_OUTPUT_PushPull, .PullUpPullDown = PORT_PULL_NONE, .InitialValue = STD_LOW
+    },
+
 
     /**
     * Configuration for PORTC
@@ -45,7 +55,7 @@ static const Port_PinConfigsType Port_PinConfigs[] =
     * Configuration for PORTD
     */
 
-    /**
+    /** 
     * Configuration for PORTE
     */
 };    

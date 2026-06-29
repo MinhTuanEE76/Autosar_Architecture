@@ -2,6 +2,7 @@
 #define __SCHEM_CAN_H   
 
 #include "Can_PBcfg.h"
+#include "CanIf.h"
 
 /**
  * @brief: This function performs the polling of TX confirmation when CAN_TX_PROCESSING is set

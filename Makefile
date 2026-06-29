@@ -23,8 +23,11 @@ $(PRO_DIR)/Target/STM32F407XXX/Startup						\
 $(PRO_DIR)/Mcal/Mcu											\
 $(PRO_DIR)/Mcal/Port										\
 $(PRO_DIR)/Target/STM32F407XXX/Utilities/SysTick			\
+$(PRO_DIR)/Bsw/Communication/CanIf							\
 $(PRO_DIR)/Mcal/Dio											\
-$(PRO_DIR)/Mcal/Can
+$(PRO_DIR)/Mcal/Can											\
+$(PRO_DIR)/Target/STM32F407XXX/NVIC							\
+$(PRO_DIR)/Target/STM32F407XXX/VectorTable
 
 
 INC_DIRS := 												\
@@ -37,7 +40,10 @@ $(PRO_DIR)/Target/STM32F407XXX/Registers 					\
 $(PRO_DIR)/Target/STM32F407XXX/Registers/Core				\
 $(PRO_DIR)/Target/STM32F407XXX/Registers/Peripherals		\
 $(PRO_DIR)/Target/STM32F407XXX/Utilities/SysTick			\
-$(PRO_DIR)/Bsw/Communication/Com_Stack
+$(PRO_DIR)/Bsw/Communication/Com_Stack						\
+$(PRO_DIR)/Bsw/Communication/CanIf							\
+$(PRO_DIR)/Target/STM32F407XXX/NVIC							\
+$(PRO_DIR)/Target/STM32F407XXX/VectorTable
 
 SRC_FILES := $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c))
 

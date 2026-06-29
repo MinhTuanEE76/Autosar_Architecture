@@ -12,7 +12,10 @@
                 "${workspaceFolder}/Mcal/Dio",
                 "${workspaceFolder}/Mcal/Can",
                 "${workspaceFolder}/Bsw/Communication/Com_Stack",
-                "${workspaceFolder}/Target/STM32F407XXX/Utilities/SysTick"
+                "${workspaceFolder}/Bsw/Communication/CanIf",
+                "${workspaceFolder}/Target/STM32F407XXX/Utilities/SysTick",
+                "${workspaceFolder}/Target/STM32F407XXX/NVIC",
+                "${workspaceFolder}/Target/STM32F407XXX/VectorTable"
             ],
             "defines": [
                 "STM32F407xx"
@@ -29,8 +32,11 @@
                     "${workspaceFolder}/Mcal/Mcu",
                     "${workspaceFolder}/Mcal/Port",
                     "${workspaceFolder}/Mcal/Dio",
-                     "${workspaceFolder}/Bsw/Communication/Com_Stack",
-                    "${workspaceFolder}/Target/STM32F407XXX/Utilities/SysTick"
+                    "${workspaceFolder}/Bsw/Communication/Com_Stack",
+                    "${workspaceFolder}/Bsw/Communication/CanIf",
+                    "${workspaceFolder}/Target/STM32F407XXX/Utilities/SysTick",
+                    "${workspaceFolder}/Target/STM32F407XXX/NVIC",
+                    "${workspaceFolder}/Target/STM32F407XXX/VectorTable"
                 ]
             }
         }

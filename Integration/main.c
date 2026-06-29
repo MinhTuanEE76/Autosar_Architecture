@@ -14,14 +14,15 @@ int main(void)
     /* Initialize the Port driver with the configuration structure */
     Port_Init(&Port_ConfigTable);
     /* Initialize the SysTick timer */
-    SYSTICK_Init(); /* Assuming a 16 MHz clock, this will generate a 1 ms tick */
+    SYSTICK_Init();
 
     Can_Init(Can_ConfigSets);
     while(1)
     {
-        Dio_FlipChannel(DIO_CHANNEL_ID(DIO_PORT_A,DIO_CHANNEL_7));
+        Dio_FlipChannel(DIO_CHANNEL_ID(DIO_PORT_A,DIO_CHANNEL_6));
+        Dio_FlipChannel(DIO_CHANNEL_ID(DIO_PORT_B,DIO_CHANNEL_8));
 
-        SYSTICK_DelayMs(1000);      /* Delay 500ms */
+        SYSTICK_DelayMs(500);      /* Delay 500ms */
     }
 
     return 0;

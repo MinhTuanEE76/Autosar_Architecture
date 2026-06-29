@@ -83,3 +83,28 @@ const Can_HohLookupType Can_HohLookupTabble[] =
 
 const uint8 Can_HohLookupTableSize = sizeof(Can_HohLookupTabble) / sizeof(Can_HohLookupTabble[0]);;
 
+/*-----------------------------Interrupt Configure Table ---------------------------------*/
+
+/**
+ * Can_ConfigureInterruptTable using ID to identifier Controller correspond with array order
+ */
+
+const Can_ControllerConfigInterruptType Can_ConfigureInterruptTable[] = 
+{
+    /*Can Controller 1*/
+    {
+        .TxProcessing = CAN_PROCESSING_POLLING,
+        .Rx0Processing = CAN_PROCESSING_INTERRUPT,
+        .StatusChangeErrorInterrupt = CAN_PROCESSING_POLLING,
+        .Rx1Processing = CAN_PROCESSING_INTERRUPT
+    },
+
+    /*Can Controller 2*/
+    {
+        .TxProcessing = CAN_PROCESSING_POLLING,
+        .Rx0Processing = CAN_PROCESSING_INTERRUPT,
+        .StatusChangeErrorInterrupt = CAN_PROCESSING_POLLING,
+        .Rx1Processing = CAN_PROCESSING_INTERRUPT
+    }
+};
+
